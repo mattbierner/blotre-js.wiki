@@ -53,7 +53,7 @@ Blotre.create(CLIENT_INFO, null, {
 ## Basic Operations
 Blot're.js provides a thin wrapper around the Blot're REST API. Arguments are not validated by the library and options are not hard coded, allowing the Blot're API to change without requiring an update the client. See the [Blot're REST API documentation][blotre-rest] for details on these operations and their results.
 
-All requests return [Bluebird promises][bluebird] to JSON result objects.
+All requests return [Bluebird promises][bluebird] to JSON result objects. The optional `options`  parameter that most methods take is transformed into the query string on the request.
 
 #### `getStreams(options)`
 Lookup a set of streams.
@@ -153,6 +153,8 @@ client.deleteChild('5550fcc9300496217de54ebf', '555ae5b53004fc1a44acfe1c', {})
     .then(console.log)
     .catch(console.error);
 ```
+
+## Authorization
 
 [blotre]: https://blot.re
 [blotre-register]: https://github.com/mattbierner/blotre/wiki/registering-a-client
