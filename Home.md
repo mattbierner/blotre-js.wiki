@@ -168,20 +168,29 @@ var client = Blotre.create({
     client_secret: "Y2JkNzY3ZWMtODVlZS00NjM5LWEyNmUtNzJkOGY2NjdjYTNl",
     redirect_uri: "http://localhost:50000"
 });
+```
 
-// Get the link that the user should visit for authorization.
-test.getAuthorizationUrl(); // https://blot.re/v0/oauth2/authorize?response_type=code&client_id=5558ef1330042320bd1ff8b2&redirect_uri=http%3A%2F%2Flocalhost%3A50000
+#### `getAuthorizationUrl()`
+Returns the url that a user should visit to authorize the current client.
 
-// The user has visited the link now and our server gets the authorization code.
-// Exchange if for a set of creds.
+```
+client.getAuthorizationUrl(); // https://blot.re/v0/oauth2/authorize?response_type=code&client_id=5558ef1330042320bd1ff8b2&redirect_uri=http%3A%2F%2Flocalhost%3A50000
+```
+
+#### `redeemAuthorizationCode(code)`
+The user has visited the link now and our server gets the authorization code. Exchange it for a set of creds.
+
+```
 client.redeemAuthorizationCode('ZTdmMWMyYjAtYWNmZS00Y2FlLTg2YzAtMDUxZDc5NWYxYmI0')
     .then(console.log)
     .catch(console.error);
+```
 
-// This only gets the creds, to start using them you must update the client
+This only gets the creds, to start using them you must update the client.
+```
 client.redeemAuthorizationCode('ZTdmMWMyYjAtYWNmZS00Y2FlLTg2YzAtMDUxZDc5NWYxYmI0')
     .then(function(newCreds) {
-        client.creds = newCreds;
+        client.setCreds(newCreds);
     })
     .catch(console.error);
 ```
