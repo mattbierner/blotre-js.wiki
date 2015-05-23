@@ -51,7 +51,7 @@ Blotre.create(CLIENT_INFO, null, {
 `onCredsChanged` is a function invoked when the credentials for the current client change. This may happen when a refresh_token is exchanged for a new access token.
 
 ## Basic Operations
-Blot're.js provides a thin wrapper around the Blot're REST API. Arguments are not validated by the library and options are not hard coded, allowing the Blot're API to change without requiring an update the client. See the [Blot're REST API documentation][rest] for details on these operations and their results.
+Blot're.js provides a thin wrapper around the Blot're REST API. Arguments are not validated by the library and options are not hard coded, allowing the Blot're API to change without requiring an update the client. See the [Blot're REST API documentation][blotre-rest] for details on these operations and their results.
 
 All requests return [Bluebird promises][bluebird] to JSON result objects.
 
