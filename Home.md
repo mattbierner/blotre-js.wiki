@@ -198,11 +198,10 @@ client.redeemAuthorizationCode('ZTdmMWMyYjAtYWNmZS00Y2FlLTg2YzAtMDUxZDc5NWYxYmI0
 ## Disposable Clients
 For simple applications, you can also create a [disposable][blotre-disposable] client.
 
-```
-var Blotre = require('blotre');
+#### `Blotre.createDisposable(client_info, optons)`
+Register a new, single use client. This returns a promise to a new Blot're client.
 
-// Register a new client application.
-// This returns a promise to a new Blot're client 
+```
 Blotre.createDisposable({
     "name": "Toa*",
     "blurb": "The Pintrest of toast."})
@@ -214,12 +213,15 @@ Blotre.createDisposable({
             "Please visit https://blot.re/v0/oauth2/redeem/ and enter: ",
             client.client.code)
     });
+```
 
-// Later, after the user has authorized, exchange our client creds and the code
-// for a token
+#### `redeemOnetimeCode(code)`
+Later, after the user has authorized, exchange our client creds and the code for a token.
+
+```
 client.redeemOnetimeCode('CVOrybcK')
     .then(function(newCreds) {
-        client.creds = newCreds;
+        client.setCreds(newCreds);
     })
     .catch(console.error);
 ```
