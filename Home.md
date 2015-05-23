@@ -73,6 +73,7 @@ client.getStreams({ query: "toaster"})
 #### `createStream(data)`
 Create a new stream. Requires authorization.
 
+```
 client.createStream({
     name: "Weather",
     uri: 'user1/weather',
