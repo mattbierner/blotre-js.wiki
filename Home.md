@@ -86,7 +86,70 @@ client.createStream({
 Lookup a stream by id.
 
 ```
-client.getStream('5550fcc9300496217de54ebf')
+client.getStream('5550fcc9300496217de54ebf', {})
+    .then(console.log)
+    .catch(console.error);
+```
+
+#### `deleteStream(id)`
+Delete an existing stream by id. Requires authorization.
+
+```
+client.deleteStream('5550fcc9300496217de54ebf')
+    .then(console.log)
+    .catch(console.error);
+```
+
+#### `getStreamStatus(id, options)`
+Get the status of a stream by id.
+
+```
+client.getStreamStatus('5550fcc9300496217de54ebf', {})
+    .then(console.log)
+    .catch(console.error);
+```
+
+#### `setStreamStatus(id, data)`
+Set the status of a stream by id. Requires authorization.
+
+```
+client.setStreamStatus('5550fcc9300496217de54ebf', { color: '#ff1a3d'})
+    .then(console.log)
+    .catch(console.error);
+```
+
+#### `getStreamChildren(id, options)`
+Get the children of a given stream.
+
+```
+client.getStreamChildren('5550fcc9300496217de54ebf', {})
+    .then(console.log)
+    .catch(console.error);
+```
+
+#### `getChild(parentId, childId, options)`
+Lookup the child of a stream.
+
+```
+client.getChild('5550fcc9300496217de54ebf', '555ae5b53004fc1a44acfe1c', {})
+    .then(console.log)
+    .catch(console.error);
+```
+
+#### `createChild(parentId, childId, options)`
+Create a new child. Requires authorization.
+
+```
+client.createChild('5550fcc9300496217de54ebf', '555ae5b53004fc1a44acfe1c', {})
+    .then(console.log)
+    .catch(console.error);
+```
+
+#### `deleteChild(parentId, childId)`
+Delete an existing child. Requires authorization.
+
+```
+client.deleteChild('5550fcc9300496217de54ebf', '555ae5b53004fc1a44acfe1c', {})
     .then(console.log)
     .catch(console.error);
 ```
