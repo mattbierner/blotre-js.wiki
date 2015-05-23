@@ -50,4 +50,53 @@ Blotre.create(CLIENT_INFO, null, {
 
 `onCredsChanged` is a function invoked when the credentials for the current client change. This may happen when a refresh_token is exchanged for a new access token.
 
+## Basic Operations
+Blot're.js provides a thin wrapper around the Blot're REST API. Arguments are not validated by the library and options are not hard coded, allowing the Blot're API to change without requiring an update the client. See the [Blot're REST API documentation][rest] for details on these operations and their results.
 
+All requests return [Bluebird promises][bluebird] to JSON result objects.
+
+#### `getStreams(options)`
+Lookup a set of streams.
+
+```
+// Get most recent streams
+client.getStreams()
+    .then(console.log)
+    .catch(console.error);
+
+// Lookup streams with "toaster" in their name.
+client.getStreams({ query: "toaster"})
+    .then(console.log)
+    .catch(console.error);
+```
+
+#### `createStream(data)`
+Create a new stream. Requires authorization.
+
+client.createStream({
+    name: "Weather",
+    uri: 'user1/weather',
+    status: { color: '#ff00ff' }
+});
+```
+
+
+#### `getStream(id, options)`
+Lookup a stream by id.
+
+```
+client.getStream('5550fcc9300496217de54ebf')
+    .then(console.log)
+    .catch(console.error);
+```
+
+[blotre]: https://blot.re
+[blotre-register]: https://github.com/mattbierner/blotre/wiki/registering-a-client
+[blotre-rest]: https://github.com/mattbierner/blotre/wiki/REST
+[blotre-disposable]: https://github.com/mattbierner/blotre/wiki/single-use-clients
+
+[bluebird]: https://github.com/petkaantonov/bluebird
+
+
+
+ 
